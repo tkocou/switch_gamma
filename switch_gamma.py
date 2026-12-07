@@ -15,7 +15,8 @@ except Exception as e:
     print("Check your distribution for an 'easygui' module. Failed to import 'easygui'.")
     sys.exit()
 
-light_gamma = '1.3'
+light_gamma = '1.5'
+medium_gamma = "1.3"
 regular_gamma = '1.0'
 
 def test_gamma():
@@ -38,15 +39,20 @@ if test_gamma():
     listing = tmp.split(', ')
     tmp = listing[4].split(' ')
     gamma = tmp[2]
-    if gamma == '1.000':
+    if gamma < medium_gamma: ## check if gamma is set to regular
         if GUI_flag:
-            message = "gamma is set to regular mode. Switching to light mode."
+            message = "gamma is set to regular gamma. Switching to medium gamma."
+            easygui.msgbox(message, title="Action")
+        results = subprocess.Popen(["xgamma","-gamma", medium_gamma], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    elif gamma < light_gamma and gamma > regular_gamma: ## check if gamma is set to medium
+        if GUI_flag:
+            message = "gamma is set to medium gamma. Switching to light gamma."
             easygui.msgbox(message, title="Action")
         results = subprocess.Popen(["xgamma","-gamma", light_gamma], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         
     else:
-        if GUI_flag:
-            message = "gamma is set to light mode. Switching to regular mode."
+        if GUI_flag:  ## default - set gamma to regular
+            message = "gamma is switching to regular gamma."
             easygui.msgbox(message, title="Action")
         results = subprocess.call(["xgamma","-gamma", regular_gamma], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
